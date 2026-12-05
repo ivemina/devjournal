@@ -13,7 +13,7 @@
 
 /* Dark theme: follows the system unless the page is forced to light */
 @media (prefers-color-scheme: dark) {
-  :root:not(.light) {
+    :root:not([data-theme="light"]) {
     --background: #14130f;
     --surface: #1d1b16;
     --foreground: #edeae2;
@@ -25,7 +25,7 @@
 }
 
 /* Dark theme forced by the toggle (added in a later step) */
-:root.dark {
+:root[data-theme="dark"] {
   --background: #14130f;
   --surface: #1d1b16;
   --foreground: #edeae2;
@@ -87,5 +87,27 @@
   ::selection {
     background: var(--accent);
     color: var(--background);
+  }
+}
+/* Theme button: shows "Use dark theme" in light mode and "Use light theme" in dark mode */
+.theme-label-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-label-light {
+  display: inline;
+}
+
+:root[data-theme="dark"] .theme-label-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-label-light {
+    display: inline;
+  }
+
+  :root:not([data-theme="light"]) .theme-label-dark {
+    display: none;
   }
 }
