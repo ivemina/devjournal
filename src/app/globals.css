@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+/* Light theme (default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f3;
+  --surface: #f1eee6;
+  --foreground: #1c1b19;
+  --muted: #5e5a52;
+  --accent: #a83a1a;
+  --border: #d9d4c7;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark theme: follows the system unless the page is forced to light */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not(.light) {
+    --background: #14130f;
+    --surface: #1d1b16;
+    --foreground: #edeae2;
+    --muted: #a8a396;
+    --accent: #f28f63;
+    --border: #3a372f;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Dark theme forced by the toggle (added in a later step) */
+:root.dark {
+  --background: #14130f;
+  --surface: #1d1b16;
+  --foreground: #edeae2;
+  --muted: #a8a396;
+  --accent: #f28f63;
+  --border: #3a372f;
+  color-scheme: dark;
+}
+
+/* Makes the tokens available as Tailwind classes:
+   bg-background, bg-surface, text-foreground, text-muted, text-accent, border-border */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
 }

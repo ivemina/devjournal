@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArticleBySlug } from "@/lib/articles";
+import { getArticleBySlug, getPublishedArticles } from "@/lib/articles";
 import { formatDate } from "@/lib/utils/format-date";
 
 type PageProps = { params: Promise<{ slug: string }> };
+export function generateStaticParams() {
+  return getPublishedArticles().map((article) => ({ slug: article.slug }));
+}
 
 export async function generateMetadata({
   params,
