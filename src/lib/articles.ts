@@ -39,10 +39,28 @@ Docker and database migrations were the other big lessons. Migrations let me cha
     publishedAt: "2026-11-20T09:00:00Z",
     updatedAt: "2026-11-20T09:00:00Z",
     isSample: true,
-    content: `Next.js is a React framework that adds routing, server rendering and a build system. In the App Router, each folder under src/app is a route, and the page.tsx file inside it is the page for that route.
+        content: `Next.js is a React framework that adds routing, server rendering and a build system.
 
-Pages are Server Components by default, so they render on the server and send finished HTML to the browser. Parts of a page that need interactivity opt in to running in the browser with the "use client" directive.`,
-  },
+## How routing works
+
+In the App Router, each folder under src/app is a route, and the page.tsx file inside it is the page for that route. A folder named [slug] becomes a dynamic route, and the value arrives as a parameter.
+
+~~~typescript
+type Params = { slug: string };
+
+export async function getTitle(params: Promise<Params>) {
+  const { slug } = await params;
+  return slug.replaceAll("-", " ");
+}
+~~~
+
+## Server and Client Components
+
+Pages are Server Components by default, so they render on the server and send finished HTML to the browser. Parts of a page that need interactivity opt in to running in the browser:
+
+- Add "use client" at the top of the file
+- Keep client components small
+- Pass data down as props`,},
   {
     id: "sample-2",
     slug: "understanding-typescript",

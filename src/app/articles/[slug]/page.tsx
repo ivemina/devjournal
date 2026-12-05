@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/articles";
 import { formatDate } from "@/lib/utils/format-date";
+import { ArticleContent } from "@/components/articles/ArticleContent";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -54,10 +55,8 @@ export default async function ArticlePage({ params }: PageProps) {
           </p>
         )}
 
-        <div className="mt-10 space-y-5 text-lg leading-8">
-          {article.content.split("\n\n").map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+        <div className="mt-10">
+          <ArticleContent content={article.content} />
         </div>
       </article>
     </main>
